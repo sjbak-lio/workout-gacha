@@ -210,6 +210,29 @@ function animate(duration, step) {
   });
 }
 
+
+// ===== 등급별 임팩트 영상 =====
+const impact = document.getElementById('impact');
+const IMPACT = { N: 'n', R: 'r', SR: 'sr', SSR: 'ssr' };
+// 영상 안에서 캡슐이 갈라지는 시점(초) → 이때 팡파레. 영상 길이(ms)만큼 재생 후 카드 공개
+const BURST_AT = 1.5;
+const IMPACT_MS = { N: 2200, R: 3300, SR: 2200, SSR: 3600 };
+function playImpact(rarity) {
+  return new Promise((done) => {
+    let fin = false;
+    const end = (ok) => { if (fin) return; fin = true; impact.pause(); impact.classList.add('hidden'); capEl.className = 'capsule'; done(ok); };
+    impact.src = `video/${IMPACT[rarity.id]}.mp4`;
+    impact.currentTime = 0;
+    capEl.className = 'capsule hidden-cap';
+    impact.classList.remove('hidden');
+    impact.play().then(() => {
+      setTimeout(() => fanfare(rarity.id), BURST_AT * 1000);
+      setTimeout(() => end(true), IMPACT_MS[rarity.id]);
+    }).catch(() => end(false));
+    impact.onerror = () => end(false);
+  });
+}
+
 async function draw() {
   if (busy) return;
   busy = true; btn.disabled = true;
@@ -232,15 +255,18 @@ async function draw() {
   await animate(350, (t) => { chuteCap.y = 80 + t * 10; });
   beep(120, 0.1, 'triangle', 0.1);
 
-  // 3) 캡슐 열기 연출
-  capEl.style.setProperty('--cap', rarity.color);
-  capEl.className = 'capsule shake r-' + rarity.id;
+  // 3) 캡슐 열기 연출 (등급별 영상, 안 되면 CSS 연출)
   overlay.classList.remove('hidden');
   const savePromise = saveDraw(sport, rarity.id);
-  await new Promise((r) => setTimeout(r, 900));
-  capEl.classList.add('open');
-  fanfare(rarity.id);
-  await new Promise((r) => setTimeout(r, 350));
+  const played = await playImpact(rarity);
+  if (!played) {
+    capEl.style.setProperty('--cap', rarity.color);
+    capEl.className = 'capsule shake r-' + rarity.id;
+    await new Promise((r) => setTimeout(r, 900));
+    capEl.classList.add('open');
+    fanfare(rarity.id);
+    await new Promise((r) => setTimeout(r, 350));
+  }
 
   // 4) 카드 공개
   card.className = 'card r-' + rarity.id;
