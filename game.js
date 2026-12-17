@@ -102,6 +102,24 @@ function drawMachine() {
   ctx.restore();
 }
 
+
+// ===== 종목 아이콘 (Codex 생성 도트 이미지) =====
+const ICONS = {};
+const iconsReady = Promise.all(SPORTS.map((s) => new Promise((res) => {
+  const im = new Image();
+  im.onload = im.onerror = () => res();
+  im.src = `img/${s.id}.png`;
+  ICONS[s.id] = im;
+})));
+function drawIcon(ctx, id, silhouette = false) {
+  const cv = ctx.canvas;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.imageSmoothingEnabled = false;
+  if (silhouette) ctx.filter = 'brightness(0) opacity(0.22)';
+  ctx.drawImage(ICONS[id], 0, 0, cv.width, cv.height);
+  ctx.filter = 'none';
+}
+
 // ===== 도감 (localStorage) =====
 const DEX_KEY = 'workout-gacha-dex';
 const RANK = { N: 0, R: 1, SR: 2, SSR: 3 };
@@ -116,8 +134,9 @@ function renderDex() {
     const cell = document.createElement('div');
     cell.className = 'dex-cell' + (got ? ' got r-' + got : '');
     const c = document.createElement('canvas');
-    c.width = 16; c.height = 16;
-    drawSprite(c.getContext('2d'), s.id, 0, 0, !got);
+    c.width = 96; c.height = 96;
+    const draw = () => drawIcon(c.getContext('2d'), s.id, !got);
+    draw(); iconsReady.then(draw);
     const n = document.createElement('span');
     n.textContent = got ? s.name : '???';
     cell.append(c, n);
@@ -230,8 +249,7 @@ async function draw() {
   document.getElementById('cardName').textContent = sport.name;
   document.getElementById('cardMission').textContent = '오늘의 미션: ' + sport.missions[RANK[rarity.id]];
   const ic = document.getElementById('cardIcon').getContext('2d');
-  ic.clearRect(0, 0, 16, 16);
-  drawSprite(ic, sport.id);
+  drawIcon(ic, sport.id);
   const saved = document.getElementById('cardSaved');
   saved.textContent = '기록 저장 중…';
   savePromise.then((ok) => { saved.textContent = ok ? '✔ 오늘의 기록에 저장됐어요' : '오프라인이라 기록은 저장 못 했어요'; loadRanking(); });
