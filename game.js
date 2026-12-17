@@ -220,7 +220,7 @@ const IMPACT_MS = { N: 2200, R: 3300, SR: 2200, SSR: 3600 };
 function playImpact(rarity) {
   return new Promise((done) => {
     let fin = false;
-    const end = (ok) => { if (fin) return; fin = true; impact.pause(); impact.classList.add('hidden'); capEl.className = 'capsule'; done(ok); };
+    const end = (ok) => { if (fin) return; fin = true; impact.pause(); impact.classList.add('hidden'); done(ok); };
     impact.src = `video/${IMPACT[rarity.id]}.mp4`;
     impact.currentTime = 0;
     capEl.className = 'capsule hidden-cap';
