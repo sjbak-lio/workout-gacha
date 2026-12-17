@@ -248,7 +248,7 @@ function drawSprite(ctx, id, ox = 0, oy = 0, silhouette = false) {
     for (let x = 0; x < 16; x++) {
       const ch = rows[y][x];
       if (!ch || ch === '.') continue;
-      ctx.fillStyle = silhouette ? '#3a4466' : (PALETTE[ch] || '#ff00ff');
+      ctx.fillStyle = silhouette ? '#c9bc9f' : (PALETTE[ch] || '#ff00ff');
       ctx.fillRect(ox + x, oy + y, 1, 1);
     }
   }
