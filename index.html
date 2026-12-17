@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 운동 뽑기</title>
+  <meta name="description" content="도트 캡슐 뽑기로 오늘 할 운동을 정해 보세요." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="title">
+      <p class="sub">★ PIXEL WORKOUT GACHA ★</p>
+      <h1>오늘의 운동 뽑기</h1>
+    </header>
+
+    <section class="machine-box">
+      <canvas id="machine" width="80" height="104" aria-label="캡슐 뽑기 기계"></canvas>
+      <button id="drawBtn" class="pixel-btn">레버 돌리기!</button>
+      <p class="hint">N 50% · R 30% · SR 15% · SSR 5%</p>
+    </section>
+
+    <section class="panel">
+      <h2>내 도감 <span id="dexCount">0/12</span></h2>
+      <div id="dex" class="dex"></div>
+    </section>
+
+    <section class="panel">
+      <h2>오늘 다같이 뽑은 운동 <span id="todayTotal"></span></h2>
+      <ol id="ranking" class="ranking"><li class="muted">불러오는 중…</li></ol>
+    </section>
+
+    <footer class="foot">무리하지 말고, 다치지 않게! 🩹</footer>
+  </main>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div id="capsule" class="capsule">
+      <div class="cap-top"></div>
+      <div class="cap-bottom"></div>
+    </div>
+    <div id="card" class="card hidden">
+      <div class="rarity" id="cardRarity">SSR</div>
+      <canvas id="cardIcon" width="16" height="16"></canvas>
+      <h3 id="cardName">러닝</h3>
+      <p class="mission" id="cardMission"></p>
+      <p class="saved" id="cardSaved"></p>
+      <div class="card-btns">
+        <button id="againBtn" class="pixel-btn small">한 번 더</button>
+        <button id="okBtn" class="pixel-btn small alt">이걸로 결정!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
